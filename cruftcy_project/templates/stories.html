@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cruftsy | Meet the Makers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="../static/css/main.css">
+    <style>
+        .story-hero {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(to bottom, transparent, var(--bg-dark)), 
+                        url('../static/assets/banners/banner-1.jpg');
+            background-size: cover;
+            background-attachment: fixed; /* Parallax Effect */
+        }
+        .story-section {
+            padding: 100px 15%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        .story-image {
+            height: 600px;
+            border-radius: 40px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+        .story-image img { width: 100%; height: 100%; object-fit: cover; transition: 1s; }
+        .story-section:nth-child(even) { direction: rtl; }
+        .story-section:nth-child(even) .story-text { direction: ltr; }
+        
+        .story-text h2 { font-family: 'Playfair Display'; font-size: 3.5rem; margin-bottom: 20px; }
+        .story-text p { color: var(--text-gray); font-size: 1.2rem; line-height: 1.8; }
+        .village-tag { color: var(--gold); text-transform: uppercase; letter-spacing: 3px; font-weight: 700; margin-bottom: 10px; display: block; }
+    </style>
+</head>
+<body>
+    <canvas id="hero-canvas"></canvas>
+
+    <nav class="nav-glass">
+        <div class="nav-container">
+            <a href="index.html" class="logo">CRUFTCY</a>
+            <div class="nav-actions">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="products.html" class="nav-link">Gallery</a>
+                <a href="profile.html" class="nav-link"><i class="ri-user-3-line"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="story-hero">
+        <div class="reveal-up">
+            <span class="village-tag">The Human Touch</span>
+            <h1 style="font-family:'Playfair Display'; font-size: 5rem;">Behind Every <br>Stitch & Crust</h1>
+        </div>
+    </header>
+
+    <main>
+        <section class="story-section">
+            <div class="story-image">
+                <img src="../static/assets/products/artisan-1.jpg" alt="Amara weaving bamboo">
+            </div>
+            <div class="story-text">
+                <span class="village-tag">Assam, India</span>
+                <h2>Amara’s Bamboo Silk</h2>
+                <p>Amara has been weaving bamboo since she was eight years old. Using only organic leaves and natural dyes, she creates pieces that breathe life into modern homes while preserving a 200-year-old family tradition.</p>
+            </div>
+        </section>
+
+        <section class="story-section">
+            <div class="story-image">
+                <img src="../static/assets/products/artisan-2.jpg" alt="Kiran making pottery">
+            </div>
+            <div class="story-text">
+                <span class="village-tag">Rajasthan, India</span>
+                <h2>Kiran’s Desert Clay</h2>
+                <p>In the heart of the Thar Desert, Kiran uses the very earth he walks on to create "Hand-Crust" pottery. Each bowl is fired in a traditional pit, giving it a unique smoky texture that machine-made items can never replicate.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-glass">
+        <div class="footer-logo">CRUFTCY</div>
+        <p>Empowering rural dreams through global luxury.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="../static/js/three-bg.js"></script>
+</body>
+</html>

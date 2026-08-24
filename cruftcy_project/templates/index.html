@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cruftsy | Elite Village Artistry & Heritage</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../static/css/main.css">
+
+    <script>
+        (function() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 32; canvas.height = 32;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#D4AF37';
+            ctx.beginPath(); ctx.arc(16, 16, 16, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#080808';
+            ctx.font = 'bold 20px "Playfair Display", serif';
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText('C', 16, 17);
+            const link = document.createElement('link');
+            link.rel = 'icon'; link.href = canvas.toDataURL();
+            document.head.appendChild(link);
+        })();
+    </script>
+</head>
+<body>
+
+    <canvas id="hero-canvas"></canvas>
+
+    <nav class="nav-glass">
+        <div class="nav-container">
+            <a href="index.html" class="logo">CRUFTSY</a>
+            <div class="nav-actions">
+                <a href="products.html" class="nav-link">Gallery</a>
+                <a href="profile.html" class="nav-link"><i class="ri-user-3-line"></i> Account</a>
+                
+                <div class="cart-pill" onclick="toggleCart()" style="cursor: pointer; z-index: 1010;">
+                    <i class="ri-shopping-bag-line"></i>
+                    <span id="cart-count">0</span>
+                </div>
+            
+                <a href="auth.html" class="nav-link logout-btn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Collection</h3>
+            <button class="close-cart" onclick="toggleCart()"><i class="ri-close-line"></i></button>
+        </div>
+        
+        <div class="cart-items" id="cartItemsList">
+            <p class="empty-msg">Your bag is empty. Start supporting artisans!</p>
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Subtotal</span>
+                <span id="cart-total-price">₹0.00</span>
+            </div>
+            <a href="checkout.html" class="btn-primary" style="width: 100%; text-align: center; display: block; text-decoration: none;">Proceed to Checkout</a>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge">DIRECT FROM RURAL ARTISANS</span>
+            <h1>Village Soul,<br><span class="italic">Modern Luxury.</span></h1>
+            <p>Experience hand-crusted heritage and sustainable bamboo art, meticulously crafted by the masters of rural villages.</p>
+            <div class="hero-btns">
+                <a href="#video-banners" class="btn-primary">Explore The Collective</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="video-banners" class="banner-section">
+        <div class="banner-container" id="banner-slider">
+            <div class="slide active">
+                <video autoplay muted loop playsinline class="banner-video">
+                    <source src="../static/assets/banners/banner-1.mp4" type="video/mp4">
+                </video>
+                <div class="banner-overlay">
+                    <h2>Bamboo Silk</h2>
+                    <p>Woven by Amara in Assam</p>
+                </div>
+            </div>
+            <div class="slide">
+                <video autoplay muted loop playsinline class="banner-video">
+                    <source src="../static/assets/banners/banner-2.mp4" type="video/mp4">
+                </video>
+                <div class="banner-overlay">
+                    <h2>Ancient Clay</h2>
+                    <p>Pottery from the Thar Desert</p>
+                </div>
+            </div>
+            <div class="slide">
+                <video autoplay muted loop playsinline class="banner-video">
+                    <source src="../static/assets/banners/banner-3.mp4" type="video/mp4">
+                </video>
+                <div class="banner-overlay">
+                    <h2>Heritage Brass</h2>
+                    <p>Recycled Metal Artistry</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="category-grid-section">
+        <h2 class="section-title">Shop by Category</h2>
+        <div class="cat-grid">
+            <div class="cat-item" onclick="window.location.href='products.html'"><img src="../static/assets/categories/cat-bags.png" onerror="this.src='https://via.placeholder.com/80?text=Bags'"><span>Bags</span></div>
+            <div class="cat-item" onclick="window.location.href='products.html'"><img src="../static/assets/categories/cat-home.png" onerror="this.src='https://via.placeholder.com/80?text=Home'"><span>Home Decor</span></div>
+            <div class="cat-item" onclick="window.location.href='products.html'"><img src="../static/assets/categories/cat-clock.png" onerror="this.src='https://via.placeholder.com/80?text=Clocks'"><span>Clocks</span></div>
+            <div class="cat-item" onclick="window.location.href='products.html'"><img src="../static/assets/categories/cat-jewelry.png" onerror="this.src='https://via.placeholder.com/80?text=Jewelry'"><span>Jewelry</span></div>
+            <div class="cat-item" onclick="window.location.href='products.html'"><img src="../static/assets/categories/cat-bamboo.png" onerror="this.src='https://via.placeholder.com/80?text=Bamboo'"><span>Bamboo</span></div>
+            
+            <div class="cat-item" onclick="window.location.href='products.html'"><img src="../static/assets/categories/cat-pottery.png" onerror="this.src='https://via.placeholder.com/80?text=Pottery'"><span>Pottery</span></div>
+            <div class="cat-item" onclick="window.location.href='products.html'"><img src="../static/assets/categories/cat-textile.png" onerror="this.src='https://via.placeholder.com/80?text=Textiles'"><span>Textiles</span></div>
+            <div class="cat-item" onclick="window.location.href='products.html'"><img src="../static/assets/categories/cat-wallart.png" onerror="this.src='https://via.placeholder.com/80?text=Wall Art'"><span>Wall Art</span></div>
+            <div class="cat-item" onclick="window.location.href='products.html'"><img src="../static/assets/categories/cat-footwear.png" onerror="this.src='https://via.placeholder.com/80?text=Footwear'"><span>Footwear</span></div>
+            <div class="cat-item" onclick="window.location.href='products.html'"><img src="../static/assets/categories/cat-recycled.png" onerror="this.src='https://via.placeholder.com/80?text=Recycled'"><span>Recycled</span></div>
+        </div>
+    </section>
+
+    <section class="impact-tracker glass">
+        <div class="impact-content">
+            <h2>The Cruftsy Impact</h2>
+            <div class="impact-stats">
+                <div class="stat"><h3>150+</h3><p>Artisans Employed</p></div>
+                <div class="stat"><h3>10t</h3><p>Plastic Recycled</p></div>
+                <div class="stat"><h3>12</h3><p>Villages Revived</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="selling-section">
+        <h2 class="section-title">Most Selling Items</h2>
+        <div class="selling-grid">
+            <div class="sell-card">
+                <img src="../static/assets/products/item-1.jpg" onerror="this.src='https://via.placeholder.com/300x400?text=Vase'">
+                <h4>Artisan Vase</h4>
+                <span>₹6,500</span>
+                <button class="add-mini" onclick="addOne('Artisan Vase', 6500)">+</button>
+            </div>
+            <div class="sell-card">
+                <img src="../static/assets/products/item-2.jpg" onerror="this.src='https://via.placeholder.com/300x400?text=Chair'">
+                <h4>Bamboo Chair</h4>
+                <span>₹18,500</span>
+                <button class="add-mini" onclick="addOne('Bamboo Chair', 18500)">+</button>
+            </div>
+            <div class="sell-card">
+                <img src="../static/assets/products/item-3.jpg" onerror="this.src='https://via.placeholder.com/300x400?text=Bowl'">
+                <h4>Crust Bowl</h4>
+                <span>₹2,200</span>
+                <button class="add-mini" onclick="addOne('Crust Bowl', 2200)">+</button>
+            </div>
+            <div class="sell-card">
+                <img src="../static/assets/products/item-4.jpg" onerror="this.src='https://via.placeholder.com/300x400?text=Lamp'">
+                <h4>Brass Lamp</h4>
+                <span>₹9,800</span>
+                <button class="add-mini" onclick="addOne('Brass Lamp', 9800)">+</button>
+            </div>
+            <div class="sell-card">
+                <img src="../static/assets/products/item-5.jpg" onerror="this.src='https://via.placeholder.com/300x400?text=Rug'">
+                <h4>Woven Rug</h4>
+                <span>₹12,500</span>
+                <button class="add-mini" onclick="addOne('Woven Rug', 12500)">+</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-glass">
+        <div class="footer-logo">CRUFTSY</div>
+        <p>&copy; 2026 Cruftsy Heritage Collective. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="../static/js/three-bg.js"></script>
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        if (slides.length > 0) {
+            setInterval(() => {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }, 7000);
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cartSidebar');
+            const overlay = document.getElementById('cartOverlay');
+            if (sidebar && overlay) {
+                sidebar.classList.toggle('open');
+                overlay.classList.toggle('show');
+            }
+        }
+
+        let cartData = [];
+        function addOne(name, price) {
+            cartData.push({ name: name, price: price });
+            document.getElementById('cart-count').innerText = cartData.length;
+            const list = document.getElementById('cartItemsList');
+            if (list) {
+                if (cartData.length === 1) list.innerHTML = ""; 
+                const itemHTML = `
+                    <div class="cart-item-ui" style="display:flex; align-items:center; margin-bottom:15px; padding-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.05);">
+                        <div style="width:50px; height:50px; background:#222; border-radius:10px;"></div>
+                        <div style="margin-left:15px;">
+                            <p style="font-size:14px; font-weight:600; color:white;">${name}</p>
+                            <p style="color:var(--gold); font-size:12px;">₹${price.toLocaleString('en-IN')}</p>
+                        </div>
+                    </div>`;
+                list.insertAdjacentHTML('beforeend', itemHTML);
+            }
+            let total = cartData.reduce((sum, item) => sum + item.price, 0);
+            document.getElementById('cart-total-price').innerText = `₹${total.toLocaleString('en-IN')}`;
+            toggleCart(); 
+        }
+    </script>
+</body>
+</html>

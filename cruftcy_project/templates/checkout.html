@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cruftsy | Secure Checkout</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="../static/css/main.css">
+    <style>
+        .checkout-wrapper { padding: 150px 10% 80px; display: grid; grid-template-columns: 1fr 400px; gap: 50px; }
+        .payment-box { background: var(--glass); border: 1px solid var(--border); border-radius: 40px; padding: 40px; }
+        
+        /* CARD PREVIEW */
+        .card-preview-area { display: flex; justify-content: center; margin-bottom: 40px; perspective: 1000px; }
+        .virtual-card {
+            width: 350px; height: 200px; background: linear-gradient(135deg, #1a1a1a, #000);
+            border: 1px solid var(--gold); border-radius: 20px; padding: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+        
+        .form-area { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .full-row { grid-column: span 2; }
+        
+        .pay-label { font-size: 11px; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; display: block; }
+        .pay-input { width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(--border); padding: 15px; border-radius: 12px; color: white; outline: none; }
+        .pay-input:focus { border-color: var(--gold); }
+
+        /* TRUST STRIP STYLING */
+        .payment-strip {
+            display: flex; justify-content: center; gap: 20px; margin: 25px 0; padding: 15px; 
+            background: rgba(255,255,255,0.03); border-radius: 15px; border: 1px solid var(--border);
+        }
+    </style>
+</head>
+<body>
+    <canvas id="hero-canvas"></canvas>
+
+    <nav class="nav-glass">
+        <div class="nav-container">
+            <a href="index.html" class="logo">CRUFTCY</a>
+            <div class="nav-actions">
+                <a href="products.html" class="nav-link"><i class="ri-arrow-left-line"></i> Back to Gallery</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="checkout-wrapper">
+        <div class="payment-box">
+            <h2 style="font-family:'Playfair Display'; margin-bottom:30px;">Payment Details</h2>
+            
+            <div class="card-preview-area">
+                <div class="virtual-card">
+                    <div style="width:45px; height:35px; background:var(--gold); border-radius:5px; opacity:0.6; margin-bottom:30px;"></div>
+                    <div id="card-num-disp" style="font-family:monospace; font-size:1.4rem; letter-spacing:3px; color:var(--gold);">•••• •••• •••• ••••</div>
+                    <div style="display:flex; justify-content:space-between; margin-top:30px; font-size:10px; color:var(--text-gray);">
+                        <div>HOLDER<br><span id="name-disp" style="color:white; font-size:12px;">YOUR NAME</span></div>
+                        <div>EXPIRES<br><span style="color:white; font-size:12px;">12/28</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <form class="form-area" action="/complete_payment" method="POST">
+                <div class="full-row">
+                    <label class="pay-label">Cardholder Name</label>
+                    <input type="text" id="name-in" name="card_name" class="pay-input" placeholder="Name on Card" required>
+                </div>
+                <div class="full-row">
+                    <label class="pay-label">Card Number</label>
+                    <input type="text" id="num-in" name="card_number" class="pay-input" placeholder="0000 0000 0000 0000" required>
+                </div>
+                <div>
+                    <label class="pay-label">Expiry Date</label>
+                    <input type="text" name="expiry" class="pay-input" placeholder="MM/YY" required>
+                </div>
+                <div>
+                    <label class="pay-label">CVV</label>
+                    <input type="password" name="cvv" class="pay-input" placeholder="***" required>
+                </div>
+
+                <div class="full-row">
+                    <div class="payment-strip">
+                        <i class="ri-visa-line" style="font-size: 24px; color: var(--text-gray);"></i>
+                        <i class="ri-mastercard-line" style="font-size: 24px; color: var(--text-gray);"></i>
+                        <i class="ri-paypal-line" style="font-size: 24px; color: var(--text-gray);"></i>
+                        <span style="font-size: 10px; color: var(--gold); border-left: 1px solid var(--border); padding-left: 15px; display: flex; align-items: center; gap: 5px;">
+                            <i class="ri-lock-2-fill"></i> SECURE SSL
+                        </span>
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="width:100%;">Complete Payment</button>
+                </div>
+            </form>
+        </div>
+
+        <aside class="summary-box glass" style="padding:40px; border-radius:30px; height:fit-content;">
+            <h3>Order Summary</h3>
+            <div style="margin:20px 0; border-bottom:1px solid var(--border); padding-bottom:20px;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><span>Subtotal</span><span>₹23,500.00</span></div>
+                <div style="display:flex; justify-content:space-between;"><span>Shipping</span><span style="color: #4dff4d;">Free</span></div>
+            </div>
+            <h2 style="color:var(--gold);">₹23,500.00</h2>
+            <p style="font-size: 11px; color: var(--text-gray); margin-top: 20px; text-align: center;">
+                By clicking "Complete Payment", you agree to the Cruftcy Terms of Heritage.
+            </p>
+        </aside>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="../static/js/three-bg.js"></script>
+    <script>
+        // Live Preview Logic
+        document.getElementById('name-in').addEventListener('input', e => {
+            document.getElementById('name-disp').innerText = e.target.value.toUpperCase() || "YOUR NAME";
+        });
+        document.getElementById('num-in').addEventListener('input', e => {
+            document.getElementById('card-num-disp').innerText = e.target.value || "•••• •••• •••• ••••";
+        });
+    </script>
+</body>
+</html>

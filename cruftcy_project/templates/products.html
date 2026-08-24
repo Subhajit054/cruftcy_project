@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cruftsy | The Heritage Collection</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="../static/css/main.css">
+    <style>
+        .gallery-container { padding: 140px 8% 80px; }
+        
+        /* THE GRID */
+        .product-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+            gap: 30px; 
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .product-card:hover { transform: translateY(-10px); border-color: var(--gold); }
+
+        .img-slot { width: 100%; height: 320px; background: #151515; overflow: hidden; }
+        .img-slot img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .product-card:hover img { scale: 1.1; }
+
+        .info-slot { padding: 20px; }
+        .info-slot h3 { font-family: 'Playfair Display'; font-size: 1.3rem; margin-bottom: 8px; }
+        .price-inr { color: var(--gold); font-weight: 700; font-size: 1.2rem; }
+
+        /* THE DETAIL MODAL (Amazon Style) */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.9);
+            z-index: 3000; display: none; align-items: center; justify-content: center;
+            backdrop-filter: blur(15px);
+        }
+        .modal-overlay.active { display: flex; }
+
+        .product-detail-card {
+            width: 90%; max-width: 1000px; background: #0c0c0c;
+            border: 1px solid var(--border); border-radius: 30px;
+            display: grid; grid-template-columns: 1fr 1fr; overflow: hidden;
+            position: relative;
+        }
+
+        .modal-img-side { background: #000; height: 500px; }
+        .modal-img-side img { width: 100%; height: 100%; object-fit: cover; }
+
+        .modal-text-side { padding: 50px; display: flex; flex-direction: column; justify-content: center; }
+        .modal-text-side h2 { font-family: 'Playfair Display'; font-size: 3rem; margin-bottom: 10px; }
+        .maker-tag { color: var(--gold); text-transform: uppercase; letter-spacing: 2px; font-size: 12px; margin-bottom: 20px; display: block; }
+        
+        .close-modal { position: absolute; top: 20px; right: 20px; font-size: 30px; color: white; cursor: pointer; background: none; border: none; }
+    </style>
+</head>
+<body>
+    <canvas id="hero-canvas"></canvas>
+
+    <nav class="nav-glass">
+        <div class="nav-container">
+            <a href="index.html" class="logo">CRUFTCY</a>
+            <div class="nav-actions">
+                <a href="index.html" class="nav-link">Home</a>
+                <div class="cart-pill" onclick="toggleCart()"><i class="ri-shopping-bag-line"></i> <span id="cart-count">0</span></div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="gallery-container">
+        <h1 class="section-title">The Artisan Gallery</h1>
+        <div class="product-grid" id="productGrid">
+            </div>
+    </div>
+
+    <div class="modal-overlay" id="productModal">
+        <div class="product-detail-card">
+            <button class="close-modal" onclick="closeModal()"><i class="ri-close-line"></i></button>
+            <div class="modal-img-side"><img id="modalImg" src=""></div>
+            <div class="modal-text-side">
+                <span id="modalMaker" class="maker-tag"></span>
+                <h2 id="modalTitle"></h2>
+                <p id="modalDesc" style="color:var(--text-gray); margin-bottom:30px;"></p>
+                <h3 id="modalPrice" class="price-inr" style="font-size: 2.5rem; margin-bottom:30px;"></h3>
+                <button class="btn-primary" id="modalAddBtn">Add to Collection</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../static/js/three-bg.js"></script>
+    <script src="../static/js/shop.js"></script>
+</body>
+</html>

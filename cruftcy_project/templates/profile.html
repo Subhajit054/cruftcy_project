@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cruftsy | My Account</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="../static/css/main.css">
+    <style>
+        .profile-layout { padding: 150px 10% 100px; display: grid; grid-template-columns: 320px 1fr; gap: 50px; }
+        
+        /* SIDEBAR */
+        .sidebar-glass { 
+            background: var(--glass); border: 1px solid var(--border); 
+            border-radius: 30px; padding: 40px; backdrop-filter: blur(20px); height: fit-content;
+        }
+        .user-profile-header { text-align: center; margin-bottom: 40px; }
+        .avatar-box { 
+            width: 100px; height: 100px; background: var(--gold); border-radius: 50%; 
+            margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; 
+            color: black; font-size: 2.5rem; font-weight: 800;
+        }
+        .sidebar-menu { display: flex; flex-direction: column; gap: 10px; }
+        .menu-btn {
+            background: transparent; border: none; color: var(--text-gray); 
+            text-align: left; padding: 18px 25px; border-radius: 15px; cursor: pointer;
+            transition: 0.3s; display: flex; align-items: center; gap: 15px; font-size: 15px;
+        }
+        .menu-btn.active, .menu-btn:hover { background: rgba(255,255,255,0.05); color: var(--gold); }
+
+        /* CONTENT */
+        .main-dashboard-content { background: var(--glass); border: 1px solid var(--border); border-radius: 30px; padding: 50px; }
+        .dashboard-tab { display: none; }
+        .dashboard-tab.active { display: block; animation: fadeIn 0.6s ease; }
+
+        /* REWARDS SECTION */
+        .points-card { 
+            background: linear-gradient(135deg, var(--gold), #aa8c2c); color: black; 
+            padding: 40px; border-radius: 25px; display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 40px;
+        }
+        .points-card h1 { font-size: 4rem; margin: 10px 0; }
+
+        /* ORDER LIST */
+        .order-row {
+            background: rgba(255,255,255,0.02); border: 1px solid var(--border); 
+            padding: 25px; border-radius: 20px; display: flex; justify-content: space-between;
+            align-items: center; margin-bottom: 20px;
+        }
+        .status-badge { background: rgba(212, 175, 55, 0.2); color: var(--gold); padding: 6px 15px; border-radius: 100px; font-size: 12px; font-weight: 600; }
+
+        /* FORM */
+        .address-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .input-premium { 
+            background: rgba(255,255,255,0.05); border: 1px solid var(--border); 
+            padding: 18px; border-radius: 12px; color: white; outline: none; width: 100%;
+        }
+        .input-premium:focus { border-color: var(--gold); }
+    </style>
+</head>
+<body>
+    <canvas id="hero-canvas"></canvas>
+
+    <nav class="nav-glass">
+        <div class="nav-container">
+            <a href="index.html" class="logo">CRUFTCY</a>
+            <div class="nav-actions">
+                <a href="products.html" class="nav-link">Gallery</a>
+                <a href="index.html" class="nav-link" style="color:#ff4d4d;">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="profile-layout">
+        <aside class="sidebar-glass">
+            <div class="user-profile-header">
+                <div class="avatar-box">AD</div>
+                <h2 style="font-family: 'Playfair Display';">Artisan Disciple</h2>
+                <p style="color:var(--text-gray); font-size: 13px;">Member ID: #772</p>
+            </div>
+            <div class="sidebar-menu">
+                <button class="menu-btn active" onclick="openTab(event, 'dash')"><i class="ri-home-heart-line"></i> Dashboard</button>
+                <button class="menu-btn" onclick="openTab(event, 'history')"><i class="ri-history-line"></i> Order History</button>
+                <button class="menu-btn" onclick="openTab(event, 'loc')"><i class="ri-map-pin-user-line"></i> My Address</button>
+                <button class="menu-btn" onclick="openTab(event, 'pts')"><i class="ri-coins-line"></i> Rewards</button>
+            </div>
+        </aside>
+
+        <main class="main-dashboard-content">
+            
+            <div id="dash" class="dashboard-tab active">
+                <div class="points-card">
+                    <div>
+                        <p style="text-transform: uppercase; font-weight: 700;">Village Impact Points</p>
+                        <h1>1,250</h1>
+                        <p>Status: Gold Artisan Supporter</p>
+                    </div>
+                    <i class="ri-medal-fill" style="font-size: 5rem; opacity: 0.3;"></i>
+                </div>
+                <h3>Recent Support</h3>
+                <div class="order-row" style="margin-top:20px;">
+                    <div><strong>Assam Bamboo Vase</strong><br><small>Order #CR-992</small></div>
+                    <div class="status-badge">In Transit</div>
+                </div>
+            </div>
+
+            <div id="history" class="dashboard-tab">
+                <h2 style="font-family:'Playfair Display'; margin-bottom: 30px;">Order History</h2>
+                {% for order in orders %}
+                <div class="order-row">
+                    <div>
+                        <strong>Order #CR-00{{ order.id }}</strong>
+                        <p style="color:var(--text-gray); font-size: 12px;">Placed on {{ order.date_ordered.strftime('%B %d, %Y') }}</p>
+                    </div>
+                    <div class="status-badge">₹23,500 - Paid</div>
+                </div>
+                {% else %}
+                <p>No heritage orders found yet.</p>
+                {% endfor %}
+            </div>
+
+            <div id="loc" class="dashboard-tab">
+                <h2 style="font-family:'Playfair Display'; margin-bottom: 30px;">Shipping Details</h2>
+                <div class="address-form-grid">
+                    <div style="grid-column: span 2;">
+                        <input type="text" class="input-premium" placeholder="Full Name" value="Artisan Disciple">
+                    </div>
+                    <div style="grid-column: span 2;">
+                        <input type="text" class="input-premium" placeholder="Street Address" value="123 Village Heritage Road">
+                    </div>
+                    <input type="text" class="input-premium" placeholder="City" value="Mumbai">
+                    <input type="text" class="input-premium" placeholder="Postal Code" value="400001">
+                </div>
+                <button class="btn-primary" style="margin-top: 30px;">Update Address</button>
+            </div>
+
+            <div id="pts" class="dashboard-tab">
+                <h2 style="font-family:'Playfair Display'; margin-bottom: 30px;">Your Rewards</h2>
+                <div class="points-card" style="background: #1a1a1a; color: var(--gold); border: 1px solid var(--gold);">
+                    <div>
+                        <p>Next Tier Unlock: 1,500 pts</p>
+                        <h1>250 pts to go</h1>
+                        <p>Unlock: Free Global Shipping</p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="../static/js/three-bg.js"></script>
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("dashboard-tab");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+                tabcontent[i].classList.remove("active");
+            }
+            tablinks = document.getElementsByClassName("menu-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            document.getElementById(tabName).style.display = "block";
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>
