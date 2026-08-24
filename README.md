@@ -330,7 +330,7 @@ The current implementation records the order but does not communicate with a rea
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
+git clone <https://github.com/Subhajit054/cruftcy_project>
 cd Cruftsy
 ```
 
@@ -447,7 +447,3 @@ Cruftsy demonstrates practical full-stack development across:
 It shows that the project is more than a static website: it contains a Flask backend, persistent database models, authentication, sessions, and order handling.
 
 ---
-
-## 📄 License
-
-Add the license that matches your intended distribution before publishing the repository.
